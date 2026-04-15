@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Thanh toán</title>
+
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/user.css">
+
+</head>
+
+<body>
+
+<div id="header"></div>
+
+<div class="checkout-container">
+
+<!-- LEFT -->
+
+<div class="checkout-left">
+
+<h1>Thanh toán</h1>
+
+<!-- STEP -->
+
+<div class="steps">
+<span class="active">1. Giao hàng</span>
+<span>2. Vận chuyển</span>
+<span>3. Thanh toán</span>
+</div>
+
+<h2>Địa chỉ giao hàng</h2>
+
+<div class="form-row">
+<input type="text" placeholder="Tên">
+<input type="text" placeholder="Họ">
+</div>
+
+<input type="text" placeholder="Địa chỉ nhà">
+
+<div class="form-row">
+<input type="text" placeholder="Thành phố">
+<input type="text" placeholder="Mã bưu chính">
+</div>
+
+<h2>Phương thức vận chuyển</h2>
+
+<div class="shipping-option active">
+Giao hàng tiêu chuẩn (3-5 ngày) - $5
+</div>
+
+<div class="shipping-option">
+Giao hàng hỏa tốc - $15
+</div>
+
+<h2>Phương thức thanh toán</h2>
+
+<div class="payment-methods">
+
+<div class="method active">💳 Thẻ tín dụng</div>
+<div class="method">💲 PayPal</div>
+<div class="method">🍎 Apple Pay</div>
+
+</div>
+
+<!-- CARD INFO -->
+
+<div class="card-info">
+
+<input type="text" placeholder="Số thẻ">
+
+<div class="form-row">
+<input type="text" placeholder="MM/YY">
+<input type="text" placeholder="CVV">
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="checkout-right">
+
+<h2>Tóm tắt đơn hàng</h2>
+
+<div class="summary">
+
+<p>Tạm tính <span>$205.00</span></p>
+<p>Phí vận chuyển <span>$5.00</span></p>
+<p>Thuế <span>$16.40</span></p>
+
+<hr>
+
+<h3>Tổng cộng <span>$226.40</span></h3>
+
+</div>
+
+<input type="text" placeholder="Mã giảm giá">
+
+<button class="order-btn">Đặt hàng ngay</button>
+
+</div>
+
+</div>
+
+<div id="footer"></div>
+
+<script src="../../js/main.js"></script>
+
+</body>
+</html>
