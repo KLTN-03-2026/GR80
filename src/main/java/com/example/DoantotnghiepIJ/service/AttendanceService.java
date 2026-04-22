@@ -1,5 +1,6 @@
 package com.example.DoantotnghiepIJ.service;
 
+import com.example.DoantotnghiepIJ.dto.Attendance.CreateAttendanceRequest;
 import com.example.DoantotnghiepIJ.dto.Attendance.UpdateAttendanceRequest;
 import com.example.DoantotnghiepIJ.entity.Attendance;
 import com.example.DoantotnghiepIJ.Enum.AttendanceStatus;
@@ -165,6 +166,36 @@ public Attendance updateStatus(Long id, AttendanceStatus status) {
         }
 
         // reset trạng thái
+        att.setStatus(AttendanceStatus.PENDING);
+
+        return attendanceRepository.save(att);
+    }
+
+    public Attendance createByAdmin(CreateAttendanceRequest request) {
+
+        Attendance att = new Attendance();
+
+        att.setUserId(request.getUserId());
+        att.setDate(request.getDate());
+        att.setCheckIn(request.getCheckIn());
+        att.setCheckOut(request.getCheckOut());
+
+        // tính giờ nếu có đủ
+        if (request.getCheckIn() != null && request.getCheckOut() != null) {
+
+            if (request.getCheckOut().isBefore(request.getCheckIn())) {
+                throw new RuntimeException("Giờ ra phải sau giờ vào");
+            }
+
+            double hours = Duration.between(
+                    request.getCheckIn(),
+                    request.getCheckOut()
+            ).toMinutes() / 60.0;
+
+            att.setWorkingHours(hours);
+        }
+
+        // 🔥 admin tạo → nên để PENDING hoặc APPROVED tùy bạn
         att.setStatus(AttendanceStatus.PENDING);
 
         return attendanceRepository.save(att);

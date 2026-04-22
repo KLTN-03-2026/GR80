@@ -1,6 +1,7 @@
 package com.example.DoantotnghiepIJ.controller.client;
 
 import com.example.DoantotnghiepIJ.Enum.AttendanceStatus;
+import com.example.DoantotnghiepIJ.dto.Attendance.CreateAttendanceRequest;
 import com.example.DoantotnghiepIJ.dto.Attendance.UpdateAttendanceRequest;
 import com.example.DoantotnghiepIJ.entity.Attendance;
 import com.example.DoantotnghiepIJ.service.AttendanceService;
@@ -92,5 +93,11 @@ public Attendance updateStatus(@PathVariable Long id,
             @RequestBody UpdateAttendanceRequest request
     ) {
         return attendanceService.updateTime(id, request);
+    }
+    @PostMapping("/admin")
+    public ResponseEntity<?> createByAdmin(
+            @RequestBody CreateAttendanceRequest request
+    ) {
+        return ResponseEntity.ok(attendanceService.createByAdmin(request));
     }
 }

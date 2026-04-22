@@ -44,7 +44,7 @@ public class SecurityConfig {
 
                         // ADMIN API
 //                        .requestMatchers("/admin/**").authenticated()
-                                .requestMatchers("/admin/**", "/api/v1/admin/**", "/api/attendances/**", "/api/orders/**").permitAll()
+                                .requestMatchers("/admin/**", "/api/v1/admin/**", "/api/attendances/**", "/api/orders/**","/api/salary-config/**","/api/salaris").permitAll()
                         // OTHER
                         .anyRequest().authenticated()
 //                        .anyRequest().permitAll()

@@ -5,6 +5,7 @@ import com.example.DoantotnghiepIJ.entity.Attendance;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -44,5 +45,16 @@ public interface AttendanceRepository extends JpaRepository<Attendance, Long> {
     long countByDate(LocalDate date);
 
     long countByDateAndStatus(LocalDate date, AttendanceStatus status);
+
+    @Query("""
+    SELECT COALESCE(SUM(a.workingHours), 0)
+    FROM Attendance a
+    WHERE a.userId = :userId
+    AND a.status = 'APPROVED'
+    AND a.checkOut IS NOT NULL
+    AND MONTH(a.date) = :month
+    AND YEAR(a.date) = :year
+""")
+    double sumWorkingHours(Long userId, int month, int year);
 
 }
