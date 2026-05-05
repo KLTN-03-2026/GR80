@@ -1,0 +1,44 @@
+<!-- BUTTON DEMO -->
+<button onclick="openModal()">Mở popup</button>
+<link rel="stylesheet" href="../../css/admin.css">
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+
+    <!-- HEADER -->
+    <div class="modal-header">
+      <h3>Chỉnh sửa danh mục</h3>
+      <span class="close" onclick="closeModal()">✖</span>
+    </div>
+
+    <p class="subtitle">Cập nhật thông tin chi tiết cho danh mục thực đơn.</p>
+
+    <!-- FORM -->
+    <label>Tên danh mục</label>
+    <input type="text" value="Món Khai Vị">
+
+    <label>Danh mục cha</label>
+    <select>
+      <option>Không có</option>
+      <option>Món chính</option>
+      <option>Đồ uống</option>
+    </select>
+
+    <label>Mô tả</label>
+    <textarea> Các món nhẹ nhàng kích thích vị giác trước bữa chính. </textarea>
+
+    <!-- NOTE -->
+    <div class="note">
+      ⚠️ Thay đổi này sẽ ảnh hưởng đến cách khách hàng nhìn thấy thực đơn.
+    </div>
+
+    <!-- ACTION -->
+    <div class="actions">
+      <button class="cancel" onclick="closeModal()">Hủy</button>
+      <button class="save">Cập nhật</button>
+    </div>
+
+  </div>
+</div>
+
