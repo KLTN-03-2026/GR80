@@ -1,0 +1,151 @@
+/* BACKGROUND GRADIENT */
+.login-container {
+  height: 100vh;
+  background: linear-gradient(135deg, #ff6a00, #ee0979);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* CARD */
+.login-card {
+  width: 900px;
+  height: 520px;
+  display: flex;
+  border-radius: 20px;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  background: rgba(255,255,255,0.1);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+}
+
+/* LEFT */
+.login-left {
+  flex: 1;
+  padding: 40px;
+  color: white;
+}
+
+.login-left h2 {
+  margin-bottom: 10px;
+}
+
+.login-left p {
+  margin-bottom: 20px;
+  opacity: 0.8;
+}
+
+/* INPUT */
+.input-group {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  margin-bottom: 15px;
+  padding: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.input-group input {
+  border: none;
+  outline: none;
+  flex: 1;
+  background: transparent;
+  color: white;
+}
+
+.input-group input::placeholder {
+  color: #ddd;
+}
+
+.toggle {
+  cursor: pointer;
+}
+
+/* OPTIONS */
+.options {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+/* BUTTON */
+.btn-login {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(45deg, #ff6a00, #ffb347);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-login:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* REGISTER */
+.register {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.register a {
+  color: #ffdd57;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.register a:hover {
+  text-decoration: underline;
+}
+
+/* RIGHT */
+.login-right {
+  flex: 1;
+  background: url("src/assets/images/food-bg.jpg") center/cover no-repeat;
+  position: relative;
+}
+
+/* DARK OVERLAY */
+.login-right::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+
+/* GLASS BOX */
+.glass-box {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  padding: 20px;
+  border-radius: 15px;
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.2);
+  color: white;
+  max-width: 250px;
+}
+
+/* ANIMATION */
+.fade-in {
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

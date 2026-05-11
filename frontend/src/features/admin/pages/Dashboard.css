@@ -1,0 +1,605 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap');
+
+/* ===== DASHBOARD ===== */
+.db-page {
+  padding: 32px 36px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.db-page.db-mounted {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Page Header ── */
+.db-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.db-page-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1A1A1A;
+  letter-spacing: -0.4px;
+  line-height: 1.2;
+}
+
+.db-page-sub {
+  font-size: 13px;
+  color: #9B9089;
+  margin-top: 4px;
+}
+
+.db-header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.db-btn-ghost {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border: 1.5px solid #EDE8DF;
+  border-radius: 10px;
+  background: white;
+  font-size: 13px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-weight: 500;
+  color: #3D3530;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.db-btn-ghost:hover {
+  border-color: #F97316;
+  color: #F97316;
+  background: #FFF3E0;
+}
+
+.db-btn-primary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #F97316, #EA6F10);
+  font-size: 13px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
+  transition: all 0.2s;
+}
+
+.db-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.45);
+}
+
+/* ── Stats Grid ── */
+.db-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.db-stat-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px 20px 14px;
+  border: 1.5px solid #F0EBE3;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: cardIn 0.5s ease both;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.db-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 14px 14px 0 0;
+}
+
+.db-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.db-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.db-stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #9B9089;
+  line-height: 1.4;
+}
+
+.db-stat-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.db-stat-badge.pos {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.db-stat-badge.neg {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+.db-stat-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.db-stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1A1A1A;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.db-stat-unit {
+  font-size: 11px;
+  color: #9B9089;
+  font-weight: 500;
+  margin-top: 3px;
+}
+
+.db-stat-bar {
+  height: 3px;
+  background: var(--accent-light);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.db-stat-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+/* ── Shared Card ── */
+.db-card {
+  background: white;
+  border-radius: 16px;
+  padding: 22px 24px;
+  border: 1.5px solid #F0EBE3;
+  animation: cardIn 0.5s ease 0.2s both;
+}
+
+.db-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  gap: 16px;
+}
+
+.db-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.db-card-sub {
+  font-size: 12px;
+  color: #9B9089;
+  margin-top: 2px;
+}
+
+.db-link-btn {
+  background: none;
+  border: none;
+  color: #F97316;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.2s;
+}
+
+.db-link-btn:hover {
+  opacity: 0.7;
+}
+
+/* ── Mid Row ── */
+.db-mid-row {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 14px;
+}
+
+/* ── Chart ── */
+.db-chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  color: #9B9089;
+  font-weight: 500;
+}
+
+.db-legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.db-chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 170px;
+  padding: 0 2px;
+}
+
+.db-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  gap: 6px;
+}
+
+.db-bar-track {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+}
+
+.db-bar-fill {
+  width: 44%;
+  border-radius: 5px 5px 0 0;
+  min-height: 4px;
+}
+
+.db-bar-prev {
+  background: #F0EBE3;
+}
+
+.db-bar-cur {
+  background: #FDBA74;
+  animation: barRise 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation-delay: inherit;
+}
+
+.db-bar-peak {
+  background: #F97316;
+  box-shadow: 0 -4px 12px rgba(249, 115, 22, 0.3);
+}
+
+@keyframes barRise {
+  from { height: 0 !important; }
+  to   { }
+}
+
+.db-bar-label {
+  font-size: 10px;
+  color: #C4B8B0;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ── Top Products ── */
+.db-product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.db-product-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.db-product-rank {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.db-product-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.db-product-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1A1A1A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.db-product-sub {
+  font-size: 11px;
+  color: #9B9089;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.db-product-bar-wrap {
+  margin-top: 6px;
+}
+
+.db-product-bar-track {
+  height: 4px;
+  background: #F5F0E8;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.db-product-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.db-product-sales {
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+  letter-spacing: -0.3px;
+}
+
+/* ── Orders Table ── */
+.db-icon-btn {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid #EDE8DF;
+  border-radius: 8px;
+  background: transparent;
+  color: #9B9089;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.db-icon-btn:hover {
+  background: #F5F0E8;
+  color: #F97316;
+  border-color: #F97316;
+}
+
+.db-table-wrap {
+  overflow-x: auto;
+}
+
+.db-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.db-table thead tr {
+  border-bottom: 1.5px solid #F5F0E8;
+}
+
+.db-table th {
+  padding: 8px 14px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #9B9089;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.db-tr {
+  border-bottom: 1px solid #FAF6F2;
+  animation: rowIn 0.4s ease both;
+  transition: background 0.15s;
+}
+
+.db-tr:last-child {
+  border-bottom: none;
+}
+
+.db-tr:hover {
+  background: #FDFAF6;
+}
+
+@keyframes rowIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.db-table td {
+  padding: 13px 14px;
+  font-size: 13px;
+  color: #3D3530;
+  vertical-align: middle;
+}
+
+.db-order-id {
+  font-weight: 600;
+  color: #F97316;
+  font-size: 13px;
+  background: #FFF3E0;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.db-customer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.db-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #F97316, #FB923C);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.db-date {
+  color: #9B9089;
+  font-size: 12.5px;
+}
+
+.db-amount {
+  font-weight: 600;
+  color: #1A1A1A;
+  font-size: 13px;
+}
+
+.db-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.db-status::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+}
+
+.db-table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  margin-top: 6px;
+  border-top: 1.5px solid #F5F0E8;
+}
+
+.db-footer-text {
+  font-size: 12px;
+  color: #9B9089;
+}
+
+.db-pagination {
+  display: flex;
+  gap: 4px;
+}
+
+.db-page-btn {
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid #EDE8DF;
+  border-radius: 7px;
+  background: white;
+  font-size: 13px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-weight: 500;
+  color: #6B6560;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.db-page-btn:hover:not(:disabled) {
+  border-color: #F97316;
+  color: #F97316;
+}
+
+.db-page-btn.active {
+  background: #F97316;
+  border-color: #F97316;
+  color: white;
+  font-weight: 700;
+}
+
+.db-page-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .db-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .db-mid-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .db-page {
+    padding: 20px 16px;
+  }
+  .db-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

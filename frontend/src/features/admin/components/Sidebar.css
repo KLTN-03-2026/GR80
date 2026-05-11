@@ -1,0 +1,217 @@
+/* ===== SIDEBAR ===== */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap');
+
+.sd-sidebar {
+  width: 240px;
+  min-height: 100vh;
+  background: #FEFCF8;
+  border-right: 1px solid #EDE8DF;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  flex-shrink: 0;
+  z-index: 100;
+}
+
+.sd-sidebar.sd-collapsed {
+  width: 68px;
+}
+
+/* Logo */
+.sd-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 16px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #EDE8DF;
+  min-height: 68px;
+}
+
+.sd-logo-icon {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.2);
+}
+
+.sd-logo-text {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.sd-logo-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1A1A1A;
+  letter-spacing: 1.5px;
+}
+
+.sd-logo-sub {
+  font-size: 9px;
+  font-weight: 500;
+  color: #F97316;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Nav */
+.sd-nav {
+  flex: 1;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sd-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  color: #6B6560;
+}
+
+.sd-nav-item:hover {
+  background: #F5F0E8;
+  color: #1A1A1A;
+}
+
+.sd-nav-item.active {
+  background: linear-gradient(135deg, #FFF3E0, #FDEBD0);
+  color: #F97316;
+}
+
+.sd-nav-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sd-nav-label {
+  font-size: 13px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sd-active-bar {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  background: #F97316;
+  border-radius: 2px 0 0 2px;
+}
+
+/* Bottom */
+.sd-bottom {
+  padding: 10px 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sd-divider {
+  height: 1px;
+  background: #EDE8DF;
+  margin: 8px 4px;
+}
+
+.sd-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  overflow: hidden;
+}
+
+.sd-user-avatar {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #F97316, #FB923C);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.sd-user-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sd-user-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1A1A1A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sd-user-email {
+  font-size: 10px;
+  color: #9B9089;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sd-collapse-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 1px solid #EDE8DF;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 4px 4px 0;
+  color: #9B9089;
+  transition: all 0.2s;
+}
+
+.sd-collapse-btn:hover {
+  background: #F5F0E8;
+  color: #F97316;
+  border-color: #F97316;
+}
+
+.sd-collapsed .sd-user-info,
+.sd-collapsed .sd-logo-text,
+.sd-collapsed .sd-nav-label {
+  display: none;
+}
